@@ -4,7 +4,7 @@
 Writes the single text message a thirsty houseplant sends its owner
 after a week without water to /output/entry.txt.
 
-The line (17 words, 91 characters, one line):
+The line (17 words, 96 characters, one line):
   I filed a formal complaint with the sun. It reviewed the evidence
   and ruled: you're the problem.
 
@@ -26,7 +26,9 @@ LINE = (
 
 
 def main() -> None:
-    out_dir = "/output"
+    # The harness writes to /output; honour an explicit override so the
+    # program also runs unchanged in sandboxes that place output elsewhere.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
